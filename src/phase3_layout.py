@@ -9,33 +9,45 @@ import shutil
 from uuid import uuid4
 
 CSS = """
-@page{size:A4;margin:0}
+@page {
+ size:A4;margin:21mm 18mm 20mm;
+ @top-left {content:"NHANES   /   2021–2023";font:9pt Arial; color:#516576}
+ @top-right {content:"__HEADER__";font:11pt 'XB Niloofar';color:#15695f;direction:rtl}
+ @bottom-right {content:"__FOOT__";font:10.6pt 'XB Niloofar';color:#516576;direction:rtl}
+ @bottom-left {content:counter(page)"    /    "counter(pages);font:9pt Arial;color:#15695f;direction:ltr}
+}
 *{box-sizing:border-box}
-body{margin:0;background:#e5edef;color:#172f44;--ink:#123650;--accent:#00736d;--pale:#ecf6f4;font:10.5pt/2 'Noto Sans Arabic',Tahoma,sans-serif}
-body.private{--ink:#45355c;--accent:#8c452a;--pale:#fcf2e9;font-size:11.3pt}
-section{width:210mm;min-height:296.6mm;padding:13mm 17mm 17mm;position:relative;background:white;margin:7mm auto;break-after:page}
-section:last-child{break-after:auto}
-header,footer{display:flex;justify-content:space-between;align-items:center;color:var(--accent);font-size:9pt;font-weight:bold}
-header{border-bottom:2px solid var(--accent);padding-bottom:2mm}
-footer{position:absolute;bottom:7mm;left:17mm;right:17mm;padding-top:1.6mm;border-top:1px solid #cddadd;color:#53697b;font-size:8pt}
-h1,h2{margin:3mm 0 1mm;color:var(--ink);line-height:1.75}
-h1{font-size:18pt;margin:4mm 0 3mm} h2{font-size:12.4pt;color:var(--accent)}
-p{margin:1.6mm 0;text-align:justify} aside{border-right:3px solid var(--accent);background:var(--pale);padding:2.5mm 4mm;margin:3mm 0;font-weight:500}
-table{width:100%;border-collapse:collapse;margin:3mm 0;font-size:9.3pt;line-height:1.7;font-variant-numeric:tabular-nums}
-td,th{padding:1.7mm 1.4mm;text-align:center;border-bottom:1px solid #d9e2e6}
+body{margin:0;background:white;color:#172c38;--ink:#123650;--accent:#006d63;--pale:#eff7f5;font:14pt/1.68 'XB Niloofar',Tahoma,sans-serif}
+body.private{--ink:#48355f;--accent:#934624;--pale:#fff4eb;font-size:14pt}
+body.formal{line-height:1.58}
+.formal h2.appendix-start{break-before:page;margin-top:0}
+.appendix-start ~ p{line-height:1.5;margin-bottom:2mm}
+.appendix-start ~ table :is(td,th){padding:1.1mm 1.35mm}
+.appendix-start ~ table{margin:2.5mm 0 2mm}
+h1,h2,h3{color:var(--ink);line-height:1.48;font-weight:700;break-after:avoid;break-inside:avoid}
+h1{font-size:24pt;margin:0 0 4mm}
+h2{font-size:18pt;margin:6mm 0 2.5mm;padding-top:3.6mm;border-top:1.4pt solid var(--accent)}
+h3{font-size:16pt;margin:3.6mm 0 1.2mm;color:var(--accent)}
+p{margin:0 0 2.6mm;text-align:justify;widows:2;orphans:2}
+aside{border-right:3px solid var(--accent);background:var(--pale);padding:2.6mm 4mm;margin:3mm 0 4mm;break-inside:avoid}
+table{width:100%;border-collapse:collapse;margin:3mm 0 3.5mm;font-size:12.2pt;line-height:1.43;break-inside:avoid;font-variant-numeric:tabular-nums}
+td,th{padding:1.45mm 1.35mm;text-align:center;border-bottom:1px solid #cedde2}
 td:first-child,th:first-child{text-align:right}
-tr:nth-child(odd){background:#f2f6f8}
-th{background:var(--ink);color:white;font-weight:600}
-bdi,code{font-family:Arial,sans-serif;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;display:inline-block}
+tbody tr:nth-child(even){background:#f1f6f8}
+th{background:var(--ink);color:white;font-weight:700}
+bdi{font:10.6pt/1.4 Arial,sans-serif;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;display:inline-block}
 td bdi{font-size:10pt}
-.formal section:nth-child(7) td,.formal section:nth-child(7) th{padding:1mm 1.3mm;line-height:1.55}
-.formal section:nth-child(6) img{width:92%;margin:auto}
-code{color:var(--ink);font-weight:bold}
-div.math{margin:2mm 0;text-align:center;direction:ltr;background:#f4f7f9;padding:1.7mm;font:11.3pt/1.6 Cambria,serif}
-small{display:block;line-height:1.9;font-size:9pt;color:#405d70;margin:1.6mm 0}
-figure{margin:3mm 0} img{width:100%;display:block} figcaption{font-size:8.8pt;color:#425e6f;margin-top:1mm;line-height:1.8}
+.math{margin:2.5mm 0 3mm;text-align:center;direction:ltr;background:#f3f7fa;padding:2mm;font:11.6pt/1.6 Cambria,serif;break-inside:avoid}
+small{display:block;line-height:1.58;font-size:12pt;color:#38596d;margin:1.6mm 0 3mm;break-inside:avoid}
+figure{margin:4mm 0;break-inside:avoid}
+img{width:100%;display:block}
+figcaption{font-size:12pt;color:#38596d;margin-top:1.2mm;line-height:1.55}
 a{color:var(--accent);text-underline-offset:3px}
-@media print{body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}section{margin:0}}
+nav{font-size:12.7pt;line-height:1.46;margin-bottom:4mm}
+nav a{display:block;text-decoration:none;padding:1mm 1mm;border-bottom:0.6pt solid #dfe8eb}
+nav a:hover{background:var(--pale)}
+@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media screen{html{background:#e8f0f1}body{max-width:870px;margin:24px auto;padding:clamp(14px,6vw,62px);box-shadow:0 3px 18px #16375117}table{display:block;overflow:auto}tbody,thead{display:table;width:100%;table-layout:fixed}td,th{overflow-wrap:anywhere}.math{overflow:auto}}
 """
 
 
@@ -46,70 +58,78 @@ def inline(s):
 
 
 def layout(source, path, private=False):
-    data = source.strip().split("\n# ")
-    title = data[0].splitlines()[0].lstrip("# ")
-    style = "private" if private else "formal"
-    head = (
-        "یادداشت‌های شخصی  /  خارج از تحویل"
-        if private
-        else "آمار و کاربردهای آن   /   فاز سوم   /   مسیر الف"
-    )
-    foot = (
-        "دفتر بازبینی شخصی   •   خواب، تحصیلات و درآمد"
-        if private
-        else "استنباط آماری   •   بزرگسالان 20 ساله و بالاتر"
-    )
-    html = [
-        f'<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>{title}</title><style>{CSS}</style><body class="{style}">'
+    """جریان پیوسته متن با جدول و تصویر یکپارچه و فهرست قابل کلیک."""
+    headings = [
+        line[2:].strip() for line in source.splitlines() if line.startswith("# ")
     ]
-    for num, p in enumerate(data, 1):
-        lines = p.strip().splitlines()
-        html.append(
-            f'<section><header><span>{head}</span><bdi>NHANES  /  2021–2023</bdi></header><h1>{inline(lines[0].lstrip("# "))}</h1>'
-        )
-        inside = False
-        for line in lines[1:] + [""]:
-            ln = line.strip()
-            if ln.startswith("|"):
-                cells = ln.strip("|").split("|")
-                if all(set(v.strip()) <= set("-:") for v in cells):
-                    continue
-                tag = "td" if inside else "th"
-                if not inside:
-                    html.append("<table>")
-                inside = True
+    title = headings[0]
+    header = "دفتر شخصی تحلیل" if private else "آمار و کاربردهای آن   /   فاز سوم"
+    footer = (
+        "مرور و بازبینی محاسبات" if private else "خواب روز کاری در بزرگسالان آمریکا"
+    )
+    css = CSS.replace("__HEADER__", header).replace("__FOOT__", footer)
+    style = "private" if private else "formal"
+    html = [
+        f'<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)}</title><style>{css}</style></head><body class="{style}">'
+    ]
+    group = []
+    section = -1
+    for line in source.splitlines() + [""]:
+        ln = line.strip()
+        if ln.startswith("|"):
+            cells = ln.strip("|").split("|")
+            if not all(set(v.strip()) <= set("-:") for v in cells):
+                group.append(cells)
+            continue
+        if group:
+            html.append("<table><thead>")
+            for idx, cells in enumerate(group):
+                assert len(cells) == len(group[0]), cells
+                tag = "th" if idx == 0 else "td"
                 html.append(
                     "<tr>"
                     + "".join(f"<{tag}>{inline(c.strip())}</{tag}>" for c in cells)
                     + "</tr>"
                 )
-                continue
-            if inside:
-                html.append("</table>")
-            inside = False
-            if not ln:
-                continue
-            if ln.startswith("!["):
-                label, src = ln[2:-1].split("](")
-                html.append(
-                    f'<figure><img src="{src}" alt="{escape(label)}"><figcaption>{inline(label)}</figcaption></figure>'
+                if idx == 0:
+                    html.append("</thead><tbody>")
+            html.append("</tbody></table>")
+            group = []
+        if not ln:
+            continue
+        if ln == "[contents]":
+            html.append(
+                "<nav>"
+                + "".join(
+                    f'<a href="#part{i}">{inline(t)}</a>'
+                    for i, t in enumerate(headings[1:], 1)
                 )
-            elif ln.startswith("## "):
-                html.append("<h2>" + inline(ln[3:]) + "</h2>")
-            elif ln.startswith("> "):
-                html.append("<aside>" + inline(ln[2:]) + "</aside>")
-            elif ln.startswith("~ "):
-                html.append("<small>" + inline(ln[2:]) + "</small>")
-            elif ln.startswith("= "):
-                html.append('<div class="math">' + escape(ln[2:]) + "</div>")
-            else:
-                html.append("<p>" + inline(ln) + "</p>")
-        html.append(
-            f"<footer><span>{foot}</span><bdi>{num:02} / {len(data):02}</bdi></footer></section>"
-        )
+                + "</nav>"
+            )
+        elif ln.startswith("# "):
+            section += 1
+            tag = "h1" if section == 0 else "h2"
+            start = ' class="appendix-start"' if ln.startswith("# پیوست الف.") else ""
+            html.append(f'<{tag} id="part{section}"{start}>{inline(ln[2:])}</{tag}>')
+        elif ln.startswith("## "):
+            html.append(f"<h3>{inline(ln[3:])}</h3>")
+        elif ln.startswith("!["):
+            label, src = ln[2:-1].split("](")
+            assert (path.parent / src).is_file()
+            html.append(
+                f'<figure><img src="{src}" alt="{escape(label)}"><figcaption>{inline(label)}</figcaption></figure>'
+            )
+        elif ln.startswith("> "):
+            html.append("<aside>" + inline(ln[2:]) + "</aside>")
+        elif ln.startswith("~ "):
+            html.append("<small>" + inline(ln[2:]) + "</small>")
+        elif ln.startswith("= "):
+            html.append('<div class="math">' + escape(ln[2:]) + "</div>")
+        else:
+            html.append("<p>" + inline(ln) + "</p>")
     html.append("</body></html>")
-    path.write_text("\n".join(html), encoding="utf-8")
-    return len(data)
+    path.write_text(chr(10).join(html), encoding="utf-8")
+    return len(headings)
 
 
 def print_pdf(html, pdf, browser=None):

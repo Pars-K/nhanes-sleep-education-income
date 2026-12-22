@@ -10,6 +10,10 @@ from phase3_stats import compute, OUT, ROOT
 from phase3_figures import draw
 from phase3_checks import check
 from phase3_layout import layout, print_pdf
+from phase3_extension import extend
+from phase3_extension_checks import verify_extra
+from phase3_extra_report import extra_report
+from phase3_detail_tables import detail_tables
 
 
 def table(header, rows):
@@ -40,7 +44,7 @@ def pval(p):
     return f"{p:.3g}" if p < 0.001 else f"{p:.4f}"
 
 
-def report(tables):
+def report(tables, extra):
     def sel(key, sample="full"):
         t = tables[key]
         return t[t["sample"] == sample].set_index("key")
@@ -74,7 +78,7 @@ def report(tables):
             ],
         )
 
-    parts = {}
+    parts = detail_tables(tables, extra, table, ci, pval)
     parts["overall"] = simple(
         [("میانگین خواب، ساعت", "mean_h", 3), ("خواب کوتاه، درصد", "short_pct", 2)]
     )
@@ -156,6 +160,7 @@ def report(tables):
         sr.append((label, value(r, t), value(s, u), pv(t), pv(u)))
     parts["sens"] = table("کمیت | اصلی | بدون دو انتها | p اصلی | p حساسیت", sr)
     source = (ROOT / "src/phase3_text.md").read_text(encoding="utf-8")
+    source = source.rstrip() + "\n\n" + extra_report(extra, table, ci, pval)
     for name, data in parts.items():
         source = source.replace("{{" + name + "}}", data)
     assert "{{" not in source and not re.search("[۰-۹٠-٩]", source)
@@ -168,7 +173,7 @@ def report(tables):
     )
     text = text.replace("|\n\n|", "|\n|")
     (OUT / "report.md").write_text(text, encoding="utf-8")
-    print(count, "sections written")
+    print(count - 1, "sections written")
     return html
 
 
@@ -180,7 +185,9 @@ def main():
     tables, boot = compute()
     check(tables)
     draw(tables, boot)
-    html = report(tables)
+    extra = extend()
+    verify_extra(extra)
+    html = report(tables, extra)
     if not args.html_only:
         print_pdf(html, OUT.parent / "phase3.pdf", args.chromium)
 

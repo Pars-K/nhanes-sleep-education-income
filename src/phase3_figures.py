@@ -19,8 +19,8 @@ def finish(fig, name):
 def draw(tables, boot):
     plt.rcParams.update(
         {
-            "font.family": ["Noto Sans Arabic", "DejaVu Sans"],
-            "font.size": 11,
+            "font.family": ["XB Niloofar", "DejaVu Sans"],
+            "font.size": 13,
             "axes.spines.top": False,
             "axes.spines.right": False,
             "axes.spines.left": False,
